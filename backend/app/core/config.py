@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     database_url: str
 
+    knowledge_path: str = "../knowledge"
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_cache_dir: str = "~/.cache/fastembed"
+
 
     llm_base_url: str = "http://localhost:4000"
     llm_api_key: str
