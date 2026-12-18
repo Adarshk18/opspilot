@@ -1,6 +1,7 @@
 import asyncio
 from logging.config import fileConfig
 
+import app.rag.models  # noqa: F401  (registers kb_chunks on Base)
 from alembic import context
 from app.core.config import get_settings
 from app.db.base import Base
@@ -24,6 +25,8 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 target_metadata = Base.metadata
+if "kb_chunks" not in target_metadata.tables:
+    raise RuntimeError("kb_chunks is not registered on Base: check the 'import app.rag.models' line in env.py")
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
 # my_important_option = config.get_main_option("my_important_option")

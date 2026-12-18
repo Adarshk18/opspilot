@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     github_token: str = ""
     github_deploy_path: str = "target_app"
 
+    reranker_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
+    rerank_min_score: float = 0.0 
+
 
 @lru_cache
 def get_settings() -> Settings:
