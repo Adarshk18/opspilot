@@ -7,7 +7,8 @@ from app.rag.search import RERANK_POOL, hybrid_search, search_knowledge
 
 
 async def main() -> None:
-    parser = argparse.ArgumentParser(description="Compare hybrid search with reranked search.")
+    parser = argparse.ArgumentParser(
+        description="Compare hybrid search with reranked search.")
     parser.add_argument("query", nargs="+")
     args = parser.parse_args()
     query = " ".join(args.query)
@@ -25,8 +26,12 @@ async def main() -> None:
     if not kept:
         print("   no relevant documents found")
     for hit in kept:
-        print(f"   {hit.rerank_score:>7.2f}  was #{position[hit.chunk_id]:<3}{hit.chunk_id:<31}{hit.section}")
+        print(
+            f"   {hit.rerank_score:>7.2f}  was #{position[hit.chunk_id]:<3}{hit.chunk_id:<31}{hit.section}")
     print(f"\ndropped as irrelevant: {len(dropped)} of {len(before)}")
+    for hit in dropped[:3]:
+        print(
+            f"   {hit.rerank_score:>7.2f}  was #{position[hit.chunk_id]:<3}{hit.chunk_id:<31}{hit.section}")
     await engine.dispose()
 
 

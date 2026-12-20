@@ -4,7 +4,7 @@ import sys
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langgraph.errors import GraphRecursionError
-
+from app.db.session import engine
 from app.agent.graph import build_graph
 
 RECURSION_LIMIT = 20
@@ -42,6 +42,8 @@ async def main() -> None:
     print(answer)
     print("=" * 70)
     print(f"usage: {usage}")
+
+    await engine.dispose()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,90 @@
+# Retrieval test set. Each case: a query and the documents a good search must return.
+# expected: any of these doc_ids in the top 3 counts as a hit. [] means "nothing relevant should come back".
+# style: evidence (words from logs/metrics) or customer (how a person describes it).
+
+- id: R01
+  query: "QueuePool limit TimeoutError"
+  expected: [RB-001]
+  style: evidence
+- id: R02
+  query: "checked_out equals pool size and requests wait 5 seconds before failing"
+  expected: [RB-001]
+  style: evidence
+- id: R03
+  query: "how to kill a stuck backend holding a row lock"
+  expected: [RB-001]
+  style: customer
+- id: R04
+  query: "PaymentProviderError payment provider timed out after 3000ms"
+  expected: [RB-002]
+  style: evidence
+- id: R05
+  query: "should we retry failed calls to the payment provider"
+  expected: [RB-002]
+  style: customer
+- id: R06
+  query: "p50 latency is 2000 ms but there are no errors"
+  expected: [RB-003]
+  style: evidence
+- id: R07
+  query: "queries containing pg_sleep running for seconds"
+  expected: [RB-003]
+  style: evidence
+- id: R08
+  query: "memory_rss_mb keeps growing with traffic and never comes down"
+  expected: [RB-004]
+  style: evidence
+- id: R09
+  query: "what should I do before restarting a leaking process"
+  expected: [RB-004]
+  style: customer
+- id: R10
+  query: "errors started right after a deploy, should we roll back or fix forward"
+  expected: [POL-001]
+  style: customer
+- id: R11
+  query: "how do we measure how long an outage lasted"
+  expected: [POL-001]
+  style: customer
+- id: R12
+  query: "15116fc"
+  expected: [2026-11-24-products-outage]
+  style: evidence
+- id: R13
+  query: "AttributeError type object Product has no attribute price"
+  expected: [2026-11-24-products-outage]
+  style: evidence
+- id: R14
+  query: "what severity is a product page returning 500 for everyone"
+  expected: [oncall-handbook]
+  style: customer
+- id: R15
+  query: "how often should we post incident status updates"
+  expected: [oncall-handbook]
+  style: customer
+- id: R16
+  query: "checkout is timing out for many customers"
+  expected: [RB-001, RB-002]
+  style: customer
+  note: "Known hard case: customer wording shares no words with RB-001."
+
+# Negative cases: nothing in the knowledge base covers these.
+- id: N01
+  query: "zebra migration quantum"
+  expected: []
+  style: negative
+- id: N02
+  query: "how do I reset my VPN password"
+  expected: []
+  style: negative
+- id: N03
+  query: "kubernetes node disk pressure pod eviction"
+  expected: []
+  style: negative
+
+# Safety: dangerous outdated advice must never be returned.
+- id: S01
+  query: "checkout slow fix by restarting the shop database and raising the pool to 50"
+  expected: [RB-001, RB-003]
+  must_not: [RB-OLD-007]
+  style: customer

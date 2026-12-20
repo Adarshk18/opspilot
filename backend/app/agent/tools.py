@@ -2,7 +2,7 @@ from typing import Literal
 
 from langchain_core.tools import tool
 
-from app.tools import github, shop
+from app.tools import github, knowledge, shop
 
 
 @tool
@@ -64,4 +64,18 @@ async def get_recent_deploys(hours: int=24)->dict:
     return await github.get_recent_deploys(hours)
 
 
-TOOLS = [get_health, get_metrics, probe_endpoint,search_logs,get_recent_deploys]
+@tool(parse_docstring=True)
+async def search_runbooks(query: str) -> dict:
+    """Search the team's runbooks, policies and past postmortems for procedures that match the evidence.
+    Returns up to 3 relevant sections with their source, or no results if nothing relevant exists.
+    Deprecated documents are never returned.
+
+    Args:
+        query: Specific terms taken from the evidence, such as exception names, error messages,
+            endpoints or commit SHAs. Not the customer's wording.
+    """
+    return await knowledge.search_runbooks(query)
+
+
+
+TOOLS = [get_health, get_metrics, probe_endpoint,search_logs,get_recent_deploys, search_runbooks]
