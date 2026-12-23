@@ -13,7 +13,7 @@ async def search_runbooks(query: str)-> dict:
 
     try:
         kept,dropped = await search_knowledge(query, limit=3)
-    except SQLAlchemyError as exc:
+    except (SQLAlchemyError, OSError) as exc:
         return {"error": f"Knowledge base unavailable: {type(exc).__name__}"}  
 
 
